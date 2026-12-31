@@ -3,54 +3,43 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A secret gift for you 💖</title>
 <meta property="og:title" content="A secret gift for you 💖">
-<meta property="og:description" content="Someone special sent you a surprise. Tap to open.">
+<meta property="og:description" content="Someone special sent you a surprise.">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden;text-align:center;color:#fff;font-family:Quicksand,sans-serif;background:linear-gradient(#14001f,#7a0626) fixed}
-main{width:100%;max-width:360px;position:relative;z-index:1}
-h1{font-family:'Dancing Script',cursive;font-size:42px;color:#ffd76a;margin:14px 0 6px}
-#box{font-size:120px;background:none;border:0;cursor:pointer;animation:beat 1.2s infinite;filter:drop-shadow(0 0 30px #ff2d55)}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
-@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
-@keyframes in{from{opacity:0;transform:translateY(30px)}}
-.heart{position:fixed;bottom:-40px;animation:up linear infinite;opacity:.7;pointer-events:none}
-#card{display:none;animation:in .7s;background:#fff8f1;color:#3a0b0b;border:3px solid #f4bd51;border-radius:28px;padding:24px 20px;margin-top:10px;box-shadow:0 0 40px #ff2d5588}
-.btn{display:block;width:100%;margin-top:12px;padding:16px;border-radius:30px;border:2px solid #a80602;font:700 17px Quicksand,sans-serif;text-decoration:none;cursor:pointer;background:#fff;color:#a80602}
-#open{background:linear-gradient(135deg,#e52a2a,#850000);border-color:#f4bd51;color:#fff}
-p{line-height:1.5}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#fff8f1;color:#3a0b0b;font-family:Quicksand,sans-serif;text-align:center}
+main{width:100%;max-width:370px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 14px 40px #85000033}
+header{background:linear-gradient(135deg,#e52a2a,#850000);color:#fff;padding:34px 20px 56px}
+h1{font-family:'Dancing Script',cursive;font-size:38px;margin:0;color:#ffd76a}
+header p{margin:8px 0 0}
+.gift{width:104px;height:104px;margin:-52px auto 0;border-radius:50%;background:#fff;border:4px solid #f4bd51;display:flex;align-items:center;justify-content:center;font-size:54px}
+section{padding:16px 24px 28px}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border-radius:30px;border:2px solid #a80602;font:700 17px Quicksand,sans-serif;text-decoration:none;cursor:pointer;background:#fff;color:#a80602}
+#open{background:linear-gradient(135deg,#e52a2a,#a80602);color:#fff;box-shadow:0 6px 16px #a8060255}
+#msg{margin:18px 0 0;font-size:14px;line-height:1.6;color:#7d5a52}
 </style></head><body>
 <main>
-  <div id="cover">
-    <h1>Someone loves you…</h1>
-    <p>A secret gift is waiting just for you.</p>
-    <button id="box" aria-label="Unwrap the gift">🎁</button>
-    <p>Tap the gift 3 times <b id="left"></b></p>
-  </div>
-  <div id="card">
-    <div style="font-size:56px">💌</div>
-    <h1 style="color:#a80602">It’s all yours!</h1>
-    <p id="msg">Open it in the Love Calculator app to see your surprise.</p>
-    <a class="btn" id="open">Open My Gift 💖</a>
+  <header>
+    <h1>A secret gift for you</h1>
+    <p>Someone special sent you a surprise 💖</p>
+  </header>
+  <div class="gift">🎁</div>
+  <section>
+    <a class="btn" id="open">Open My Gift</a>
     <button class="btn" id="copy">Copy Gift Code</button>
-  </div>
+    <p id="msg">App not opening? Copy the code, then paste it in the app.</p>
+  </section>
 </main>
 <script>
 var q=new URLSearchParams(location.hash.slice(1)),t=q.get("t")||"",c=q.get("c")||"";
 var pkg="com.lovematch.calculator.love.lovecalculator.lovetest",store="https://play.google.com/store/apps/details?id="+pkg;
 function $(i){return document.getElementById(i)}
-for(var i=0;i<18;i++){var h=document.createElement("span");h.className="heart";h.textContent=["❤️","💖","💗","✨"][i%4];
-h.style.left=Math.random()*95+"vw";h.style.fontSize=14+Math.random()*22+"px";h.style.animationDuration=6+Math.random()*7+"s";h.style.animationDelay=-Math.random()*10+"s";document.body.appendChild(h)}
-var taps=0;
-$("box").onclick=function(){taps++;if(navigator.vibrate)navigator.vibrate(60);
-if(taps<3){$("left").textContent="("+(3-taps)+" more)";this.style.fontSize=120+taps*20+"px"}
-else{$("cover").style.display="none";$("card").style.display="block"}};
 if(t&&c){
 $("open").href="intent://open?t="+encodeURIComponent(t)+"&c="+encodeURIComponent(c)+"#Intent;scheme=lovegift;package="+pkg+";S.browser_fallback_url="+encodeURIComponent(store)+";end";
 $("copy").onclick=function(){navigator.clipboard.writeText(t+"\nSecret code: "+c).then(function(){$("msg").textContent="✅ Copied! Open the app → Gift Surprise → Open → Paste Message"},function(){$("msg").textContent="Copy did not work. Please try again."})};
 }else{
 $("msg").textContent="Open the link from your gift message to get your gift.";
-$("open").textContent="Get the App 💖";$("open").href=store;$("copy").style.display="none";
+$("open").textContent="Get the App";$("open").href=store;$("copy").style.display="none";
 }
 </script>
 </body></html>
